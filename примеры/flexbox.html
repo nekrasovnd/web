@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пример: Flexbox</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    select {
+      margin: 0 10px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .playground {
+      display: flex;
+      width: 600px;
+      height: 300px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px dashed #bbb;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .box {
+      width: 80px;
+      height: 80px;
+      margin: 10px;
+      color: white;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .box:nth-child(1) { background: #ff595e; }
+    .box:nth-child(2) { background: #ffca3a; }
+    .box:nth-child(3) { background: #8ac926; }
+    .box:nth-child(4) { background: #1982c4; }
+    .box:nth-child(5) { background: #6a4c93; }
+
+    code {
+      background: #2d2d2d;
+      color: #e8e8e8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>Пример: Flexbox</h1>
+  <p style="text-align:center;">Измени параметры ниже, чтобы увидеть, как работает <code>display: flex</code>.</p>
+
+  <div class="controls">
+    <label>flex-direction:</label>
+    <select id="direction">
+      <option value="row">row</option>
+      <option value="row-reverse">row-reverse</option>
+      <option value="column">column</option>
+      <option value="column-reverse">column-reverse</option>
+    </select>
+
+    <label>justify-content:</label>
+    <select id="justify">
+      <option value="flex-start">flex-start</option>
+      <option value="center">center</option>
+      <option value="flex-end">flex-end</option>
+      <option value="space-between">space-between</option>
+      <option value="space-around">space-around</option>
+      <option value="space-evenly">space-evenly</option>
+    </select>
+
+    <label>align-items:</label>
+    <select id="align">
+      <option value="stretch">stretch</option>
+      <option value="flex-start">flex-start</option>
+      <option value="center">center</option>
+      <option value="flex-end">flex-end</option>
+    </select>
+  </div>
+
+  <div class="playground" id="container">
+    <div class="box">1</div>
+    <div class="box">2</div>
+    <div class="box">3</div>
+    <div class="box">4</div>
+    <div class="box">5</div>
+  </div>
+
+  <script>
+    const container = document.getElementById('container');
+    const direction = document.getElementById('direction');
+    const justify = document.getElementById('justify');
+    const align = document.getElementById('align');
+
+    function updateFlex() {
+      container.style.flexDirection = direction.value;
+      container.style.justifyContent = justify.value;
+      container.style.alignItems = align.value;
+    }
+
+    direction.onchange = justify.onchange = align.onchange = updateFlex;
+  </script>
+</body>
+</html>

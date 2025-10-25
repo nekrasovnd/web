@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пример: CSS Grid Layout</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    select {
+      margin: 0 10px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      width: 600px;
+      height: 400px;
+      margin: 0 auto;
+      background: #fff;
+      border: 2px dashed #bbb;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      gap: 10px;
+    }
+
+    .cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .cell:nth-child(1) { background: #ff595e; }
+    .cell:nth-child(2) { background: #ffca3a; }
+    .cell:nth-child(3) { background: #8ac926; }
+    .cell:nth-child(4) { background: #1982c4; }
+    .cell:nth-child(5) { background: #6a4c93; }
+    .cell:nth-child(6) { background: #f9844a; }
+
+    code {
+      background: #2d2d2d;
+      color: #e8e8e8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>Пример: CSS Grid Layout</h1>
+  <p style="text-align:center;">Измени параметры, чтобы увидеть, как работает <code>display: grid</code>.</p>
+
+  <div class="controls">
+    <label>Количество столбцов:</label>
+    <select id="cols">
+      <option value="2">2</option>
+      <option value="3" selected>3</option>
+      <option value="4">4</option>
+    </select>
+
+    <label>Количество строк:</label>
+    <select id="rows">
+      <option value="2">2</option>
+      <option value="3" selected>3</option>
+      <option value="4">4</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid">
+    <div class="cell">1</div>
+    <div class="cell">2</div>
+    <div class="cell">3</div>
+    <div class="cell">4</div>
+    <div class="cell">5</div>
+    <div class="cell">6</div>
+  </div>
+
+  <script>
+    const grid = document.getElementById('grid');
+    const cols = document.getElementById('cols');
+    const rows = document.getElementById('rows');
+
+    function updateGrid() {
+      grid.style.gridTemplateColumns = `repeat(${cols.value}, 1fr)`;
+      grid.style.gridTemplateRows = `repeat(${rows.value}, 1fr)`;
+    }
+
+    cols.onchange = rows.onchange = updateGrid;
+    updateGrid();
+  </script>
+</body>
+</html>

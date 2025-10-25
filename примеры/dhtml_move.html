@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пример: DHTML Move</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    p {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .playground {
+      position: relative;
+      width: 600px;
+      height: 400px;
+      margin: 0 auto;
+      border: 2px dashed #bbb;
+      background: #fff;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    #block {
+      position: absolute;
+      top: 100px;
+      left: 100px;
+      width: 100px;
+      height: 100px;
+      background: #1982c4;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.5s ease;
+    }
+
+    code {
+      background: #2d2d2d;
+      color: #e8e8e8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+
+    .hint {
+      text-align: center;
+      margin-top: 20px;
+      color: #555;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>Пример DHTML: движение элемента</h1>
+  <p>Кликни на квадрат, чтобы он переместился в случайное место</p>
+
+  <div class="playground" id="area">
+    <div id="block">Click!</div>
+  </div>
+
+  <p class="hint">При каждом клике изменяются координаты, цвет и размер блока с помощью JS.</p>
+
+  <script>
+    const block = document.getElementById('block');
+    const area = document.getElementById('area');
+
+    const colors = ['#1982c4', '#8ac926', '#ffca3a', '#ff595e', '#6a4c93'];
+
+    block.onclick = () => {
+      const maxX = area.clientWidth - block.offsetWidth;
+      const maxY = area.clientHeight - block.offsetHeight;
+
+      const randomX = Math.random() * maxX;
+      const randomY = Math.random() * maxY;
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      const randomSize = 80 + Math.random() * 60;
+
+      block.style.left = randomX + 'px';
+      block.style.top = randomY + 'px';
+      block.style.background = randomColor;
+      block.style.width = randomSize + 'px';
+      block.style.height = randomSize + 'px';
+    };
+  </script>
+</body>
+</html>

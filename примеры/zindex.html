@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пример: z-index</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .example {
+      position: relative;
+      border: 1px dashed #bbb;
+      background: #fff;
+      padding: 40px;
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .box {
+      width: 120px;
+      height: 120px;
+      position: absolute;
+      line-height: 120px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .red {
+      background: #ff595e;
+      top: 40px;
+      left: 40px;
+      z-index: 1;
+    }
+
+    .blue {
+      background: #1982c4;
+      top: 80px;
+      left: 80px;
+      z-index: 2;
+    }
+
+    .green {
+      background: #8ac926;
+      top: 120px;
+      left: 120px;
+      z-index: 3;
+    }
+
+    .legend {
+      margin-top: 30px;
+      background: #fff;
+      border: 1px solid #ddd;
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+
+    code {
+      background: #2d2d2d;
+      color: #e8e8e8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      margin-right: 10px;
+      padding: 8px 14px;
+      background: #1982c4;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #14689b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Свойство <code>z-index</code> в действии</h1>
+
+  <div class="example" id="scene">
+    <div class="box red" id="red">z-index: 1</div>
+    <div class="box blue" id="blue">z-index: 2</div>
+    <div class="box green" id="green">z-index: 3</div>
+  </div>
+
+  <div class="legend">
+    <p><strong>Объяснение:</strong></p>
+    <ul>
+      <li><span style="color:#ff595e;">Красный</span> — <code>z-index: 1</code></li>
+      <li><span style="color:#1982c4;">Синий</span> — <code>z-index: 2</code></li>
+      <li><span style="color:#8ac926;">Зелёный</span> — <code>z-index: 3</code></li>
+    </ul>
+    <p>Чем больше значение <code>z-index</code>, тем выше элемент на слоевой оси (Z).</p>
+  </div>
+
+  <div class="controls">
+    <p>Попробуй поменять порядок слоёв:</p>
+    <button onclick="swapZ('red')">Поднять красный</button>
+    <button onclick="swapZ('blue')">Поднять синий</button>
+    <button onclick="swapZ('green')">Поднять зелёный</button>
+  </div>
+
+  <script>
+    function swapZ(color) {
+      const boxes = ['red', 'blue', 'green'];
+      boxes.forEach(id => document.getElementById(id).style.zIndex = 1);
+      document.getElementById(color).style.zIndex = 5;
+    }
+  </script>
+</body>
+</html>

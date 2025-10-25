@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Пример: position</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      margin: 40px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+
+    .example {
+      position: relative;
+      border: 1px dashed #bbb;
+      background: #fff;
+      padding: 20px;
+      height: 150px;
+      overflow: hidden;
+    }
+
+    .box {
+      width: 100px;
+      height: 100px;
+      line-height: 100px;
+      text-align: center;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+    }
+
+    .static .box {
+      background: #6fa3ef;
+      position: static;
+    }
+
+    .relative .box {
+      background: #8ac926;
+      position: relative;
+      top: 20px;
+      left: 30px;
+    }
+
+    .absolute .example {
+      position: relative; /* родитель для absolute */
+    }
+    .absolute .box {
+      background: #ff595e;
+      position: absolute;
+      top: 20px;
+      right: 30px;
+    }
+
+    .fixed .box {
+      background: #ffca3a;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+
+    .sticky-container {
+      height: 250px;
+      border: 1px dashed #ccc;
+      overflow-y: auto;
+      background: #fff;
+      padding: 0 20px;
+    }
+
+    .sticky .header {
+      position: sticky;
+      top: 0;
+      background: #1982c4;
+      color: white;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    code {
+      background: #2d2d2d;
+      color: #e8e8e8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <h1>Свойство <code>position</code> в действии</h1>
+
+  <section class="static">
+    <h2>position: static</h2>
+    <p>Элемент следует обычному потоку, нельзя управлять <code>top</code>, <code>left</code> и др.</p>
+    <div class="example">
+      <div class="box">static</div>
+    </div>
+  </section>
+
+  <section class="relative">
+    <h2>position: relative</h2>
+    <p>Элемент остаётся в потоке, но смещается относительно исходного положения.</p>
+    <div class="example">
+      <div class="box">relative</div>
+    </div>
+  </section>
+
+  <section class="absolute">
+    <h2>position: absolute</h2>
+    <p>Элемент вырывается из потока и позиционируется относительно ближайшего родителя с <code>position: relative</code>.</p>
+    <div class="example">
+      <div class="box">absolute</div>
+    </div>
+  </section>
+
+  <section class="fixed">
+    <h2>position: fixed</h2>
+    <p>Элемент привязан к окну браузера и не двигается при прокрутке страницы.</p>
+    <div class="example">
+      <div class="box">fixed</div>
+    </div>
+  </section>
+
+  <section class="sticky">
+	  <h2>position: sticky</h2>
+	  <p>Элемент прилипает к заданной позиции при прокрутке внутри родителя.</p>
+
+	  <div class="sticky-container">
+		<div class="header">sticky header</div>
+
+		<!-- много текста для прокрутки -->
+		<p>Прокрути вниз, чтобы увидеть эффект “прилипания”.</p>
+		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque eget venenatis lorem. Nulla facilisi.</p>
+		<p>Phasellus sit amet odio nec justo posuere fringilla. Vestibulum ante ipsum primis in faucibus.</p>
+		<p>Curabitur dictum justo at turpis rhoncus, in euismod erat laoreet.</p>
+		<p>Morbi eu sapien non est tincidunt interdum. Sed ultricies, risus vel imperdiet luctus, leo nulla viverра arcu, sed cursus libero neque eget odio.</p>
+		<p>Sed id convallis arcu. Nullam porttitor dui non turpis dignissim, a varius sem ultrices.</p>
+		<p>Aliquam erat volutpat. Suspendisse ac blandit justo, ut laoreet eros.</p>
+		<p>Etiam non purus quis orci fermentum facilisis. Cras gravida, justo sit amet sodales dapibus, mi nisi tempus mi, a tincidunt nisl justo nec libero.</p>
+		<p>Curabitur fringilla eros in lorem sagittis, eget fermentum eros pharetra.</p>
+		<p>Integer id mi nec magna tincidunt vehicula at in nisi.</p>
+	  </div>
+	</section>
+</body>
+</html>
